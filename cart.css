@@ -1,0 +1,392 @@
+:root {
+    --primary-color: #000080; /* Dark Blue */
+    --secondary-color: #ffd700; /* Gold/Yellow */
+    --accent-color: #ffa500; /* Orange */
+    --light-bg: #ffffff;
+    --status-success-bg: #e6ffe6;
+    --status-success-color: #008000;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+/* --- HEADER STYLES --- */
+
+.header {
+    background-color: var(--primary-color);
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 2.2em;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1.1em;
+    padding: 5px 10px;
+    transition:
+        color 0.3s,
+        background-color 0.3s;
+    border-radius: 5px;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cart-link {
+    border: 1px solid var(--secondary-color);
+}
+
+/* --- STATUS MESSAGE --- */
+.status-message {
+    background-color: var(--status-success-bg);
+    color: var(--status-success-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #cceccc;
+    font-weight: bold;
+}
+
+/* --- MAIN CART STYLES --- */
+
+.cart-main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+}
+
+h2 {
+    font-family: "Playfair Display", serif;
+    text-align: center;
+    color: var(--primary-color);
+    margin: 40px 0 20px;
+    font-size: 2.5em;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+/* Flex layout for Cart content and Summary */
+.cart-content {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.cart-items {
+    flex: 3;
+    min-width: 60%;
+}
+
+.cart-summary {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--primary-color);
+    align-self: flex-start;
+}
+
+.cart-summary h3 {
+    font-family: "Playfair Display", serif;
+    color: var(--primary-color);
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+    font-size: 1.5em;
+}
+
+/* Cart Table Styles */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.cart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.product-name-display {
+    font-weight: bold;
+    color: #333;
+    display: block;
+}
+
+.options-display {
+    color: #666;
+    font-size: 0.85em;
+    font-style: italic;
+    display: block;
+}
+
+.remove-btn {
+    color: #a00;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.2s;
+}
+
+.remove-btn:hover {
+    color: red;
+}
+
+/* --- UPGRADED QUANTITY CONTROLS STYLES --- */
+.quantity-update-form {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity-input {
+    width: 60px; /* Fixed width */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+    -moz-appearance: textfield; /* Firefox */
+}
+/* Hide default number input arrows for Chrome/Safari/Edge */
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.update-quantity-btn {
+    /* REMOVE DEFAULT STYLES AND MAKE IT INVISIBLE/FLAT */
+    background-color: transparent;
+    color: transparent; /* Makes the icon color invisible */
+    border: none;
+    padding: 8px 0; /* Adjust padding to remove space */
+    width: 0; /* Collapse the button width */
+    overflow: hidden; /* Hide anything that overflows */
+    font-size: 1em;
+    transition: none; /* Remove transition */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* This is the core fix for the quantity and remove layout */
+.cart-table td:nth-child(3) {
+    /* Quantity column */
+    text-align: center;
+}
+.cart-table td:nth-child(5) {
+    /* Remove column */
+    text-align: center;
+    /* Use flexbox to align the 'Remove' link to the center visually */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Ensure it takes full height for alignment */
+}
+
+/* Cart Summary Detail Lines */
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.summary-line.total {
+    border-top: 2px solid var(--accent-color);
+    border-bottom: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    font-size: 1.3em;
+    color: var(--primary-color);
+}
+
+.price-value {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Buttons */
+.checkout-btn,
+.clear-cart-btn,
+.continue-shopping-btn,
+.back-to-shop-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+.checkout-btn {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.checkout-btn:hover {
+    background-color: #e69500;
+}
+
+.clear-cart-btn {
+    background-color: #f8f8f8;
+    color: #c00;
+    border: 1px solid #c00;
+}
+
+.clear-cart-btn:hover {
+    background-color: #c00;
+    color: white;
+}
+
+.continue-shopping-btn,
+.back-to-shop-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.continue-shopping-btn:hover,
+.back-to-shop-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Empty Cart Message */
+.empty-cart {
+    text-align: center;
+    padding: 50px;
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+.empty-cart p {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cart-content {
+        flex-direction: column;
+    }
+
+    .cart-items,
+    .cart-summary {
+        min-width: 100%;
+    }
+
+    .cart-table,
+    .cart-table tbody,
+    .cart-table tr,
+    .cart-table td {
+        display: block;
+    }
+
+    .cart-table thead {
+        display: none;
+    }
+
+    .cart-table tr {
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .cart-table td {
+        text-align: right;
+        border: none;
+        padding: 8px 15px;
+        position: relative;
+    }
+
+    .quantity-update-form {
+        justify-content: flex-end; /* Align quantity controls to the right on mobile */
+    }
+
+    .cart-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+
+    .cart-table tr td:nth-child(1):before {
+        content: "Product:";
+    }
+    .cart-table tr td:nth-child(2):before {
+        content: "Price:";
+    }
+    .cart-table tr td:nth-child(3):before {
+        content: "Quantity:";
+    }
+    .cart-table tr td:nth-child(4):before {
+        content: "Subtotal:";
+    }
+    .cart-table tr td:nth-child(5) {
+        text-align: center;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+    }
+    cart-table tr td:nth-child(5):before {
+        content: "";
+    }
+}

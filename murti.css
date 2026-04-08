@@ -1,0 +1,202 @@
+:root {
+    --primary-color: #000080;
+    --secondary-color: #ffd700;
+    --accent-color: #ffa500;
+}
+
+.header {
+    background-color: var(--primary-color);
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 2.2em;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1.1em;
+    padding: 5px 10px;
+    transition:
+        color 0.3s,
+        background-color 0.3s;
+    border-radius: 5px;
+}
+
+.nav a:hover {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- murti.css content included here --- */
+
+:root {
+    --primary-color: #000080; /* Dark Blue */
+    --secondary-color: #ffd700; /* Gold/Yellow */
+    --accent-color: #ffa500; /* Orange */
+    --light-bg: #ffffff;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+h2 {
+    font-family: "Playfair Display", serif;
+    text-align: center;
+    color: var(--primary-color);
+    margin: 40px 0 20px;
+    font-size: 2.5em;
+    border-bottom: 2px solid var(--accent-color); /* Orange underline */
+    padding-bottom: 10px;
+}
+
+.product-grid {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    text-align: center;
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+    overflow: hidden;
+    border-top: 4px solid var(--primary-color);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- UPGRADE 1: FIXED IMAGE HEIGHT --- */
+.product-image-placeholder,
+.product-img-placeholder {
+    /* Added .product-img-placeholder for compatibility */
+    /* Set a uniform height for the image area to align the cards */
+    height: 350px;
+    overflow: hidden;
+}
+
+.product-image-placeholder img,
+.product-img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Centers and crops the image to fill the space */
+    border-radius: 8px;
+}
+
+/* UPGRADE 2: CLASS FOR BAL GOPAL IMAGE FOCUS */
+.bal-gopal-fit {
+    /* Adjusts the vertical position to keep the top/head of the Bal Gopal image visible */
+    object-position: 50% 10% !important;
+}
+
+/* This class only applies when the Fiber Resin image is loaded */
+.product-image-placeholder img.fit-top {
+    /* Push the focus closer to the top edge */
+    object-position: 50% 5%;
+}
+
+h3 {
+    font-family: "Playfair Display", serif;
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.price {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.description {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Options/Form Styles */
+.options label {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.options select,
+.options input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color); /* Dark Blue Button */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #003366; /* Slightly darker blue */
+}
+/* Add this section to your existing CSS styles (murti.css) */
+/* ======================================================= */
+
+/* Style for the permanently active/current page link */
+.nav a.active {
+    /* Use the same background/color as the :hover state, but maybe stronger */
+    color: var(--secondary-color); /* Gold/Yellow text */
+    background-color: rgba(255, 255, 255, 0.15); /* Slightly more visible background */
+    font-weight: 700; /* Make the active link bolder */
+    border-bottom: 2px solid var(--secondary-color); /* Optional: Add a gold underline */
+}
+
+/* Ensure the hover effect still works on other links, but the active link looks different/same as hover */
+.nav a:hover {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}

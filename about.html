@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | The Song of God</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gita-dark': '#0B132B', 
+                        'gita-blue': '#1C2541', 
+                        'gita-gold': '#FFD700', 
+                        'gita-white': '#F0F0F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define CSS Variables based on Tailwind config for custom CSS */
+        :root {
+            --accent1: #FFD700;
+            --transition: 0.4s ease;
+            --dark-color: #0B132B;
+            --white-color: #F0F0F0;
+        }
+
+        /* --- Global Styles & Transitions --- */
+        body {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        a {
+            transition: color 0.3s ease;
+        }
+
+        /* --- Header & Navigation Styles --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: transparent;
+            color: var(--white-color);
+        }
+
+        .header.scrolled {
+            background: rgba(11, 19, 43, 0.98); /* Slightly more opaque dark background */
+            backdrop-filter: blur(12px); /* Slightly stronger blur */
+            padding: 12px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px; 
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem; 
+            padding-right: 1.5rem; 
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent1);
+        }
+
+        .logo-symbol {
+            font-size: 2.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent1);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--accent1);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        /* Mobile Menu Styles */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                right: 0;
+                width: 100%;
+                background: rgba(11, 19, 43, 0.99);
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+                padding: 1rem 0;
+                border-top: 1px solid rgba(255, 215, 0, 0.1);
+            }
+            .nav-list.open {
+                display: flex;
+            }
+            .nav-list li {
+                padding: 0.75rem 1.5rem;
+                text-align: center;
+            }
+            .nav-link::after {
+                content: none;
+            }
+        }
+
+        /* --- Custom Page Styles --- */
+
+        .hero-bg {
+            background-image: url('https://picsum.photos/id/400/1920/1080');
+            background-size: cover;
+            background-attachment: fixed; 
+            background-position: center 20%;
+            height: 80vh; 
+            min-height: 550px;
+            padding-top: 8rem;
+            background-color: var(--dark-color); /* Fallback color */
+        }
+
+        .majestic-text {
+            position: absolute;
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            font-size: 5rem; 
+            font-weight: 700;
+            color: rgba(240, 240, 240, 0.15); 
+            pointer-events: none; 
+            white-space: nowrap; 
+            z-index: 5; 
+            font-family: 'Playfair Display', serif;
+        }
+        @media (max-width: 768px) {
+            .majestic-text {
+                font-size: 3rem; 
+            }
+        }
+
+        /* CSS for the glowing Dharma Chakra (Unique UI) */
+        .chakra-glow {
+            box-shadow: 0 0 5px #FFD700, 0 0 15px #FFD700, 0 0 25px #FFD700, 0 0 50px rgba(255, 215, 0, 0.5);
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 30s linear infinite;
+        }
+
+        @keyframes pulse-glow {
+            from { opacity: 0.8; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Custom Hover Effect for Cards (Kept the existing, good transition) */
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3); /* Stronger shadow on hover */
+            border-color: #FFD700;
+        }
+
+        /* Subtle text shadow for headers on dark background */
+        h1, h2 {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-symbol">ॐ</span>
+                <span>Bhagavad Gita</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul class="nav-list" id="navList">
+                    <li><a href="Home.html" class="nav-link">Home</a></li>
+                    <li><a href="#principles" class="nav-link">Principles</a></li>
+                    <li><a href="#features" class="nav-link">Offerings</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <section id="home" class="hero-bg relative flex items-center justify-center p-8">
+        <div class="text-center relative z-10">
+            
+            <h1 class="text-6xl sm:text-7xl md:text-8xl font-serif font-bold text-gita-gold transition duration-700 hover:scale-105">
+                Our Dharma. Our Mission.
+            </h1>
+            
+            <h2 class="text-3xl sm:text-4xl font-serif font-normal text-gita-white mt-4 tracking-wider opacity-90">
+                Majestic Ancient Scripture
+            </h2>
+
+        </div>
+    </section>
+
+    <section id="about" class="relative overflow-hidden py-16 md:py-24 mx-6 my-12 rounded-2xl shadow-2xl">
+        
+
+
+        <div class="relative max-w-4xl mx-auto px-6 z-10">
+            <h2 class="text-4xl md:text-5xl font-serif font-semibold text-gita-gold border-b-2 border-gita-gold pb-4 mb-8">
+                The Song of God, Reborn for the Modern Age.
+            </h2>
+            <p class="text-lg leading-relaxed mb-8 text-gita-white">
+                The Bhagavad Gita is not merely an ancient scripture; it is a timeless manual for navigating the moral and ethical dilemmas of human existence. Our platform was founded on the principle of making this divine conversation between Lord Krishna and Arjuna accessible, actionable, and visually inspiring to seekers worldwide. We believe that the core tenets—**Dharma** (righteous duty), **Karma Yoga** (selfless action), and **Bhakti** (devotion)—hold the keys to true inner peace and decisive living in the complex modern world.
+            </p>
+            
+            <p id="randomQuote" class="text-lg leading-relaxed text-gita-white border-l-4 border-gita-gold pl-4 italic pt-4 pb-4 bg-gita-blue/50 rounded-lg shadow-inner opacity-0 transition duration-500">
+                </p>
+        </div>
+    </section>
+    
+    <section id="principles" class="bg-gita-blue py-20 px-6">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="text-4xl font-serif font-bold text-gita-white mb-12">Our Guiding Principles</h2>
+            
+            <div class="relative w-48 h-48 mx-auto mb-10">
+                <svg viewBox="0 0 100 100" class="w-full h-full absolute top-0 left-0 animate-spin-slow">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#FFD700" stroke-width="2" class="chakra-glow"/>
+                    <line x1="50" y1="5" x2="50" y2="95" stroke="#FFD700" stroke-width="1.5" class="chakra-glow"/>
+                    <line x1="5" y1="50" x2="95" y2="50" stroke="#FFD700" stroke-width="1.5" class="chakra-glow"/>
+                    <circle cx="50" cy="50" r="15" fill="#FFD700" class="chakra-glow"/>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center text-xl font-bold text-gita-dark">
+                    DHARMA
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 text-gita-dark">
+                <span class="bg-gita-gold py-2 px-6 rounded-full font-semibold transition duration-300 border-2 border-gita-gold cursor-default hover:bg-gita-white hover:shadow-2xl hover:shadow-gita-gold hover:border-gita-white">KARMA YOGA</span>
+                <span class="bg-gita-gold py-2 px-6 rounded-full font-semibold transition duration-300 border-2 border-gita-gold cursor-default hover:bg-gita-white hover:shadow-2xl hover:shadow-gita-gold hover:border-gita-white">BHAKTI</span>
+                <span class="bg-gita-gold py-2 px-6 rounded-full font-semibold transition duration-300 border-2 border-gita-gold cursor-default hover:bg-gita-white hover:shadow-2xl hover:shadow-gita-gold hover:border-gita-white">EQUANIMITY</span>
+                <span class="bg-gita-gold py-2 px-6 rounded-full font-semibold transition duration-300 border-2 border-gita-gold cursor-default hover:bg-gita-white hover:shadow-2xl hover:shadow-gita-gold hover:border-gita-white">JNANA</span>
+                <span class="bg-gita-gold py-2 px-6 rounded-full font-semibold transition duration-300 border-2 border-gita-gold cursor-default hover:bg-gita-white hover:shadow-2xl hover:shadow-gita-gold hover:border-gita-white">SELF-REALIZATION</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="bg-gita-dark py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-serif font-bold text-gita-gold text-center mb-12">What We Offer</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="feature-card p-6 bg-gita-blue rounded-xl border-t-4 border-gita-gold shadow-lg">
+                    <div class="text-5xl text-gita-gold mb-4 transition duration-300 transform hover:rotate-3">
+                        🌍
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gita-white">Global Translations</h3>
+                    <p class="text-gita-white/70">
+                        The timeless wisdom, made accessible. We provide the 18 chapters of the Gita in over 15 major languages, meticulously translated to preserve the original meaning and spiritual power.
+                    </p>
+                    <a href="#" class="inline-block mt-4 text-gita-gold hover:underline">Explore Chapters &rarr;</a>
+                </div>
+
+                <div class="feature-card p-6 bg-gita-blue rounded-xl border-t-4 border-gita-gold shadow-lg">
+                    <div class="text-5xl text-gita-gold mb-4 transition duration-300 transform hover:scale-110">
+                        🛍️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gita-white">The Gita Shop</h3>
+                    <p class="text-gita-white/70">
+                        Curated goods for the spiritual journey. Find quality editions, meditation aids, and art inspired by Lord Krishna’s divine teachings. Every purchase supports our mission.
+                    </p>
+                    <a href="#" class="inline-block mt-4 text-gita-gold hover:underline">Visit Store &rarr;</a>
+                </div>
+
+                <div class="feature-card p-6 bg-gita-blue rounded-xl border-t-4 border-gita-gold shadow-lg">
+                    <div class="text-5xl text-gita-gold mb-4 transition duration-300 transform hover:rotate-6">
+                        🖼️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gita-white">Art & Imagery Gallery</h3>
+                    <p class="text-gita-white/70">
+                        Experience the epic visually. Our gallery features stunning, high-resolution artwork depicting the scenes of Kurukshetra and the Cosmic Form (Vishwaroopa Darshan).
+                    </p>
+                    <a href="#" class="inline-block mt-4 text-gita-gold hover:underline">View Gallery &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="bg-gita-dark py-16 px-6 text-center">
+        <h3 class="text-3xl font-serif font-bold text-gita-white mb-6">Start Your Journey Today.</h3>
+        <button class="bg-gita-gold text-gita-dark font-bold py-3 px-10 rounded-full text-lg shadow-xl transition duration-300 transform hover:scale-105 hover:bg-gita-white">
+            Begin Reading Now
+        </button>
+    </section>
+
+    <footer class="bg-gita-blue py-6 text-center text-gita-white/50 text-sm">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2025 The Song of God. All Rights Reserved. | Dedicated to the teachings of the Bhagavad Gita.</p>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        const navToggle = document.getElementById('navToggle');
+        const navList = document.getElementById('navList');
+
+        // Array of Quotes for Rotation
+        const gitaQuotes = [
+            "You have the right to perform your prescribed duties, but you are not entitled to the fruits of your actions.” — Bhagavad Gita 2.47",
+            "When a man constantly thinks of the objects of the senses, attachment to them is born.” — Bhagavad Gita 2.62",
+            "The wise man should not create a division in the minds of the ignorant who are attached to fruitive actions.” — Bhagavad Gita 3.26",
+            "I am the father of this universe, the mother, the support, and the grandfather. I am the object of knowledge, the purifier, and the syllable Om.” — Bhagavad Gita 9.17",
+            "One who sees Me everywhere and sees everything in Me, I am never lost to him, nor is he ever lost to Me.” — Bhagavad Gita 6.30"
+        ];
+        
+        // --- Function to Load Random Quote ---
+        function loadRandomQuote() {
+            const quoteElement = document.getElementById('randomQuote');
+            if (quoteElement) {
+                // Get a random index
+                const randomIndex = Math.floor(Math.random() * gitaQuotes.length);
+                
+                // Set the quote
+                quoteElement.textContent = gitaQuotes[randomIndex];
+                
+                // Make the quote visible with a fade-in effect
+                setTimeout(() => {
+                    quoteElement.classList.remove('opacity-0');
+                }, 100); 
+            }
+        }
+
+
+        // --- 1. Sticky Header on Scroll ---
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- 2. Mobile Navigation Toggle ---
+        navToggle.addEventListener('click', () => {
+            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+            navToggle.setAttribute('aria-expanded', !isExpanded);
+            navList.classList.toggle('open');
+            // Change icon
+            const icon = navToggle.querySelector('i');
+            if (navList.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        navList.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.setAttribute('aria-expanded', 'false');
+                navList.classList.remove('open');
+                navToggle.querySelector('i').classList.remove('fa-times');
+                navToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Simple script to ensure the slow spin animation is applied
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes spin-slow {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .animate-spin-slow {
+                animation: spin-slow 30s linear infinite;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Load the random quote when the window loads
+        window.addEventListener('load', loadRandomQuote);
+
+        console.log("Bhagavad Gita About Us Page Loaded with perfect header and enhanced transitions.");
+    </script>
+</body>
+</html>

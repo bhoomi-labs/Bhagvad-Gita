@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Bhagavad Gita — Immersive Wisdom</title>
+    <meta property="og:title" content="The Bhagavad Gita — Immersive Wisdom" />
+    <meta
+      property="og:description"
+      content="Explore teachings, meditate with motion, and navigate a beautiful interface inspired by the Gita."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0a0f2c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050816;
+        --surface: rgba(16, 23, 54, 0.55);
+        --glass: rgba(14, 18, 38, 0.8);
+        --gold: #ffd700;
+        --gold-2: #d4af37;
+        --lilac: #a78bfa;
+        --text: #e6e6f0;
+        --muted: #9aa0b4;
+        --shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --glow: 0 0 30px rgba(255, 215, 0, 0.2),
+          0 0 60px rgba(167, 139, 250, 0.15);
+      }
+      :root[data-theme="light"] {
+        --bg: #f6f7fb;
+        --surface: rgba(255, 255, 255, 0.75);
+        --glass: rgba(255, 255, 255, 0.9);
+        --text: #0f172a;
+        --muted: #334155;
+        --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+        --glow: 0 0 20px rgba(2, 6, 23, 0.08);
+        --gold: #ff6f00;
+        --gold-2: #e65100;
+        --lilac: #1a237e;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", serif;
+        line-height: 1.2;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+      }
+      .aurora {
+        position: fixed;
+        inset: -20% -10% auto -10%;
+        height: 60vh;
+        z-index: -4;
+        filter: blur(40px);
+        opacity: 0.4;
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+      .aurora::before,
+      .aurora::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            45% 60% at 15% 30%,
+            #6ee7ff,
+            transparent 60%
+          ),
+          radial-gradient(60% 55% at 85% 40%, #a78bfa, transparent 60%),
+          radial-gradient(60% 65% at 50% 80%, #ffd700, transparent 60%);
+        animation: float 28s ease-in-out infinite alternate;
+      }
+      .aurora::after {
+        filter: hue-rotate(30deg) saturate(120%);
+        opacity: 0.7;
+        animation-duration: 36s;
+      }
+      @keyframes float {
+        from {
+          transform: translateY(0) rotate(0);
+        }
+        to {
+          transform: translateY(-10%) rotate(8deg);
+        }
+      }
+      .grid-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        background: radial-gradient(
+            1000px 600px at 80% 10%,
+            rgba(167, 139, 250, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 540px at 10% 85%,
+            rgba(255, 215, 0, 0.12),
+            transparent 60%
+          );
+      }
+      .grid-overlay::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            transparent calc(100% - 1px),
+            rgba(255, 255, 255, 0.06) 1px
+          ),
+          linear-gradient(
+            90deg,
+            transparent calc(100% - 1px),
+            rgba(255, 255, 255, 0.06) 1px
+          );
+        background-size: 60px 60px;
+        opacity: 0.12;
+        mask-image: radial-gradient(60% 60% at 50% 40%, black, transparent);
+      }
+      .stars {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background: radial-gradient(
+            1200px 800px at 70% 10%,
+            rgba(167, 139, 250, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 600px at 10% 80%,
+            rgba(255, 215, 0, 0.08),
+            transparent 60%
+          ),
+          #040513;
+      }
+      :root[data-theme="light"] .stars {
+        background: radial-gradient(
+            1200px 800px at 70% 10%,
+            rgba(79, 70, 229, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 600px at 10% 80%,
+            rgba(251, 191, 36, 0.12),
+            transparent 60%
+          ),
+          #eef2ff;
+      }
+      .stars::before,
+      .stars::after {
+        content: "";
+        position: absolute;
+        inset: -200%;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='15' cy='20' r='1' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='60' cy='80' r='1' fill='%23fff' opacity='.45'/%3E%3Ccircle cx='95' cy='30' r='1.2' fill='%23fff' opacity='.9'/%3E%3C/svg%3E");
+        animation: drift 180s linear infinite;
+        pointer-events: none;
+      }
+      .stars::after {
+        animation-duration: 240s;
+        opacity: 0.8;
+      }
+      @keyframes drift {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(25%, 25%, 0);
+        }
+      }
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 60;
+        backdrop-filter: blur(10px);
+        background: linear-gradient(
+          to bottom,
+          rgba(5, 8, 22, 0.9),
+          rgba(5, 8, 22, 0.5) 60%,
+          transparent
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: env(safe-area-inset-top);
+        transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+      }
+      :root[data-theme="light"] .header {
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.75) 60%,
+          transparent
+        );
+        border-bottom: 1px solid rgba(2, 6, 23, 0.06);
+      }
+      .header.hide {
+        transform: translateY(-100%);
+      }
+      .nav {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--gold);
+        flex-shrink: 0;
+      }
+      .brand .logo {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: radial-gradient(transparent 3px),
+          conic-gradient(from 0deg, var(--gold), var(--gold-2));
+        color: #111;
+        box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.25) inset;
+      }
+      .nav-list {
+        display: flex;
+        gap: 50px;
+      }
+      .nav-link {
+        position: relative;
+        padding: 8px 6px;
+        color: #cfd3e6;
+        font-weight: 600;
+      }
+      .nav-link.active {
+        color: #fff;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 2px;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), var(--lilac));
+        transition: width 0.4s var(--ease);
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: calc(100% - 12px);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+      }
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--gold);
+        box-shadow: var(--glow);
+      }
+      :root[data-theme="light"] .icon-btn {
+        background: rgba(2, 6, 23, 0.03);
+        border-color: rgba(2, 6, 23, 0.08);
+      }
+      .icon-btn:hover {
+        border-color: rgba(255, 215, 0, 0.35);
+      }
+      .icon-btn.icon-btn-with-text {
+        width: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 6px;
+        gap: 2px;
+      }
+      .icon-btn.icon-btn-with-text i {
+        font-size: 1.1rem;
+      }
+      .icon-btn.icon-btn-with-text span {
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: #111;
+        line-height: 1.1;
+      }
+      .hamburger {
+        border: 0;
+        background: transparent;
+        color: var(--gold);
+        font-size: 1.3rem;
+        display: inline-grid;
+        place-items: center;
+      }
+      .drawer {
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 5, 16, 0.6);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s var(--ease);
+        z-index: 70;
+      }
+      .drawer.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .sheet {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: min(88vw, 400px);
+        background: var(--glass);
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: var(--shadow);
+        transform: translateX(100%);
+        transition: transform 0.35s var(--ease);
+        padding: 18px;
+        padding-top: calc(18px + env(safe-area-inset-top));
+        display: flex;
+        flex-direction: column;
+      }
+      :root[data-theme="light"] .sheet {
+        background: var(--glass);
+        border-left: 1px solid rgba(2, 6, 23, 0.06);
+      }
+      .drawer.active .sheet {
+        transform: translateX(0);
+      }
+      .sheet .search {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--glass);
+        padding-bottom: 10px;
+        margin-top: -5px;
+        padding-top: 5px;
+      }
+      .drawer-results {
+        max-height: 40vh;
+        overflow: auto;
+        margin-top: 6px;
+        display: none;
+      }
+      .drawer-results.show {
+        display: block;
+      }
+      .drawer-result {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.03);
+        margin-bottom: 6px;
+      }
+      .drawer-result:hover {
+        border-color: rgba(255, 215, 0, 0.35);
+        color: var(--gold);
+      }
+      .drawer-result small {
+        opacity: 0.7;
+      }
+      .drawer-result mark {
+        background: rgba(255, 215, 0, 0.25);
+      }
+      .search input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: inherit;
+      }
+      :root[data-theme="light"] .search input {
+        background: #fff;
+        border-color: rgba(2, 6, 23, 0.08);
+      }
+      .search .clear {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+      }
+      .sheet-scroll-content {
+        overflow-y: auto;
+        flex-grow: 1;
+        min-height: 0;
+        padding-bottom: 1rem;
+      }
+      .section-title {
+        margin: 14px 0 6px;
+        font-weight: 800;
+        color: var(--gold);
+        letter-spacing: 0.2px;
+      }
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .menu a:hover {
+        border-color: rgba(255, 215, 0, 0.35);
+        color: var(--gold);
+      }
+      .sheet-footer {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+        padding-top: 10px;
+      }
+      .theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .hero {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        position: relative;
+        padding-top: 70px;
+      }
+      .canvas-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      #scene {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hero-inner {
+        max-width: 1120px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 26px;
+        align-items: center;
+        padding: clamp(16px, 2vw, 32px);
+      }
+      .hero-card {
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius);
+        padding: clamp(16px, 2.2vw, 26px);
+        box-shadow: var(--shadow);
+      }
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        opacity: 0.25;
+        filter: blur(0.3px);
+      }
+      :root[data-theme="light"] .hero-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(255, 255, 255, 0.65)
+        );
+        border: 1px solid rgba(2, 6, 23, 0.06);
+      }
+      .title {
+        font-size: clamp(1.8rem, 4.2vw, 3.2rem);
+        letter-spacing: 0.3px;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin: 12px 0 18px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(135deg, var(--gold), var(--gold-2));
+        color: #111;
+        box-shadow: 0 8px 24px rgba(255, 215, 0, 0.25);
+        transform: translateZ(0);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(255, 215, 0, 0.35);
+      }
+      .btn.outline {
+        background: transparent;
+        color: var(--gold);
+        border-color: var(--gold-2);
+      }
+      :root[data-theme="light"] .btn.outline {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        color: #111;
+        background: linear-gradient(135deg, #fff, #ddd);
+        margin-bottom: 10px;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 clamp(12px, 2vw, 16px);
+      }
+      .section-h {
+        font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--gold);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(12px, 2vw, 18px);
+      }
+      .card {
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: clamp(16px, 1.8vw, 20px);
+        position: relative;
+        overflow: hidden;
+        transform: translateY(10px);
+        opacity: 0;
+        transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+      }
+      :root[data-theme="light"] .card {
+        background: var(--surface);
+        border: 1px solid rgba(2, 6, 23, 0.06);
+      }
+      .card.visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: auto auto 0 0;
+        height: 3px;
+        width: 40%;
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+      .card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+      .card p {
+        opacity: 0.92;
+      }
+      .tilt {
+        transform-style: preserve-3d;
+      }
+      .tilt:hover {
+        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+          translateZ(0);
+        transition: transform 0.12s;
+      }
+      .ring {
+        perspective: 1400px;
+        position: relative;
+        height: clamp(320px, 48vh, 420px);
+        margin: 10px 0 0;
+      }
+      .ring-track {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform-style: preserve-3d;
+        transform: translateX(-50%) rotateY(0deg);
+        height: 100%;
+        width: 260px;
+        animation: spin 28s linear infinite;
+      }
+      .ring:hover .ring-track {
+        animation-play-state: paused;
+      }
+      @keyframes spin {
+        from {
+          transform: translateX(-50%) rotateY(0);
+        }
+        to {
+          transform: translateX(-50%) rotateY(360deg);
+        }
+      }
+      .panel {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 260px;
+        height: 340px;
+        transform-style: preserve-3d;
+        border-radius: 16px;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+      :root[data-theme="light"] .panel {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.85),
+          rgba(255, 255, 255, 0.6)
+        );
+        border: 1px solid rgba(2, 6, 23, 0.06);
+      }
+      .panel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.05) saturate(1.05);
+      }
+      .panel .cap {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(5, 8, 22, 0),
+          rgba(5, 8, 22, 0.88)
+        );
+        color: #e5e7eb;
+      }
+      :root[data-theme="light"] .panel .cap {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.9)
+        );
+        color: #0f172a;
+      }
+      .panel h4 {
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .slider {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .slides {
+        display: flex;
+        transition: transform 0.6s var(--ease);
+      }
+      .slide {
+        min-width: 100%;
+        padding: clamp(18px, 2.5vw, 26px);
+        text-align: center;
+      }
+      .quote {
+        font-style: italic;
+        font-size: clamp(1rem, 2.2vw, 1.15rem);
+      }
+      .who {
+        margin-top: 10px;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 215, 0, 0.35);
+        border: 1px solid rgba(255, 215, 0, 0.5);
+        cursor: pointer;
+      }
+      .dot.active {
+        background: var(--gold);
+      }
+      footer {
+        padding: 40px 0;
+        color: inherit;
+      }
+      .foot {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 16px;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 18px clamp(12px, 2vw, 16px) 0;
+      }
+      :root[data-theme="light"] .foot {
+        border-top: 1px solid rgba(2, 6, 23, 0.08);
+      }
+      .palette {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: 80;
+      }
+      .palette.show {
+        display: flex;
+      }
+      .palette-box {
+        margin-top: 14vh;
+        width: min(680px, 92vw);
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+      .palette-box input {
+        width: 100%;
+        padding: 14px 16px;
+        background: transparent;
+        border: 0;
+        color: inherit;
+        outline: none;
+      }
+      .palette-results {
+        max-height: 50vh;
+        overflow: auto;
+        padding: 8px;
+      }
+      .palette-item {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+      }
+      .palette-item:hover,
+      .palette-item[aria-selected="true"] {
+        border-color: rgba(255, 215, 0, 0.35);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      @media (max-width: 1200px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 992px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .panel {
+          width: 240px;
+          height: 310px;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-list {
+          display: none;
+        }
+        .hamburger {
+          display: grid;
+        }
+        .nav-right {
+          margin-left: auto;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          width: 220px;
+          height: 290px;
+        }
+        .foot {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          gap: 12px;
+        }
+        .foot > div:last-child {
+          justify-self: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero {
+          padding-top: 60px;
+        }
+        .panel {
+          width: 200px;
+          height: 260px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      #spa-app-content {
+        --color-bg: #fefdfb;
+        --color-text: #333333;
+        --color-primary: #1a237e;
+        --color-primary-dark: #000051;
+        --color-accent: #ff6f00;
+        --color-accent-hover: #ff8f00;
+        --color-white: #ffffff;
+        --color-border: #e0e0e0;
+        --font-heading: "Lora", serif;
+        --font-body: "Lato", sans-serif;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.1);
+        --gold: #ffd700;
+        --gold-2: #d4af37;
+        --lilac: #a78bfa;
+        --text: #e6e6f0;
+        --muted: #9aa0b4;
+        --surface: rgba(16, 23, 54, 0.55);
+        --shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      #spa-app-content {
+        font-family: var(--font-body);
+        background-color: transparent;
+        color: var(--color-text);
+        line-height: 1.7;
+      }
+      #spa-app-content .page-light-bg {
+        background-color: var(--color-bg);
+      }
+      #spa-app-content .page-light-bg,
+      #spa-app-content .page-light-bg h1,
+      #spa-app-content .page-light-bg h2,
+      #spa-app-content .page-light-bg h3,
+      #spa-app-content .page-light-bg h4,
+      #spa-app-content .page-light-bg h5,
+      #spa-app-content .page-light-bg p {
+        color: var(--color-text);
+      }
+      #spa-app-content .page-light-bg h1,
+      #spa-app-content .page-light-bg h2,
+      #spa-app-content .page-light-bg h3,
+      #spa-app-content .page-light-bg h4,
+      #spa-app-content .page-light-bg h5 {
+        color: var(--color-primary);
+      }
+      #spa-app-content .page-light-bg a {
+        color: var(--color-accent);
+      }
+      #spa-app-content .page-light-bg a:hover {
+        color: var(--color-accent-hover);
+      }
+      #spa-app-content h1,
+      #spa-app-content h2,
+      #spa-app-content h3,
+      #spa-app-content h4,
+      #spa-app-content h5 {
+        font-family: var(--font-heading);
+        color: var(--color-primary);
+        margin-bottom: 1rem;
+        line-height: 1.3;
+      }
+      #spa-app-content a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+      #spa-app-content a:hover {
+        color: var(--color-accent-hover);
+      }
+      #spa-app-content .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+      #spa-app-content .main-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        background: rgba(14, 18, 38, 0.8);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+      #spa-app-content .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+      }
+      #spa-app-content .navbar-logo a {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      #spa-app-content .navbar-nav {
+        display: flex;
+        list-style: none;
+      }
+      #spa-app-content .navbar-nav li {
+        margin-left: 1.5rem;
+      }
+      #spa-app-content .navbar-nav a {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        color: var(--text);
+        padding: 0.5rem;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+      #spa-app-content .navbar-nav a:hover,
+      #spa-app-content .navbar-nav a.active {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+      }
+      #spa-app-content .navbar-nav a[data-action="logout"] {
+        color: var(--gold);
+      }
+      @media (max-width: 768px) {
+        #spa-app-content .navbar {
+          flex-direction: column;
+          align-items: center;
+        }
+        #spa-app-content .navbar-nav {
+          margin-top: 1rem;
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+        }
+        #spa-app-content .navbar-nav li {
+          margin-left: 0;
+          width: 100%;
+        }
+        #spa-app-content .navbar-nav a {
+          display: block;
+          padding: 0.8rem;
+          border-bottom: 0;
+          text-align: center;
+        }
+        #spa-app-content .navbar-nav a:hover,
+        #spa-app-content .navbar-nav a.active {
+          border-bottom: 0;
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 6px;
+        }
+      }
+      #spa-app-content .app-page {
+        display: none;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      #spa-app-content .app-page.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      #spa-app-content .hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: calc(100vh - 80px);
+        background: linear-gradient(
+            rgba(26, 35, 126, 0.8),
+            rgba(26, 35, 126, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1547496603-03b4735a23f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjUyOXwwfDF8c2VhcmNofDIyfHxpbmRpYSUyMHNwaXJpdHVhbHxlbnwwfHx8fDE3MDAwMzE5NjF8MA&ixlib=rb-4.0.3&q=80&w=1080")
+            no-repeat center center/cover;
+        color: var(--color-white);
+        padding: 2rem;
+      }
+      #spa-app-content .btn {
+        display: inline-block;
+        padding: 0.8rem 1.8rem;
+        border: none;
+        border-radius: 5px;
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        line-height: 1.5;
+      }
+      #spa-app-content #page-auth .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        padding-top: 50px;
+      }
+      #spa-app-content .glass-form-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        display: none;
+        animation: fadeIn 0.4s ease;
+      }
+
+      #spa-app-content #auth-form-register {
+        max-width: 600px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        text-align: left;
+      }
+      #spa-app-content .glass-form-card.active {
+        display: block;
+      }
+      #spa-app-content .glass-form-card h2 {
+        font-family: "Cormorant Garamond", serif;
+        color: var(--gold);
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+      }
+      #spa-app-content .glass-form-card p {
+        color: var(--muted);
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+      #spa-app-content .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+      #spa-app-content .glass-form-card .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+      }
+      #spa-app-content .glass-form-card .form-group input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        transition: border-color 0.3s var(--ease);
+      }
+      #spa-app-content .glass-form-card .form-group input:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+      #spa-app-content .glass-form-card .btn-submit-unique {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(135deg, var(--gold), var(--gold-2));
+        color: #111;
+        box-shadow: 0 8px 24px rgba(255, 215, 0, 0.25);
+        transform: translateZ(0);
+        transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-size: 1rem;
+        text-transform: uppercase;
+      }
+      #spa-app-content .glass-form-card .btn-submit-unique:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(255, 215, 0, 0.35);
+      }
+      .social-divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: var(--muted);
+        margin: 1.5rem 0;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+      }
+      .social-divider::before,
+      .social-divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .social-divider:not(:empty)::before {
+        margin-right: 0.5em;
+      }
+      .social-divider:not(:empty)::after {
+        margin-left: 0.5em;
+      }
+      .social-login-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      .social-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-family: "Inter", sans-serif;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.3s var(--ease);
+      }
+      .social-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .social-btn .fa-brands {
+        font-size: 1.2rem;
+      }
+      .social-btn.google {
+        background: #ffffff;
+        color: #444;
+        border-color: #dadce0;
+      }
+      .social-btn.google:hover {
+        background: #f8f9fa;
+        border-color: #d2d3d4;
+      }
+      .social-btn.google .fa-brands {
+        color: #db4437;
+      }
+      .social-btn.facebook {
+        background: #1877f2;
+        color: #ffffff;
+        border-color: #1877f2;
+      }
+      .social-btn.facebook:hover {
+        background: #166fe5;
+        border-color: #166fe5;
+      }
+      .social-btn.facebook .fa-brands {
+        color: #ffffff;
+      }
+      #spa-app-content .glass-form-card .form-switch {
+        display: none;
+      }
+      #spa-app-content .lamp-container {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 250px;
+        z-index: 10;
+        pointer-events: none;
+      }
+      #spa-app-content .lamp {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-origin: top center;
+        transition: transform 0.3s var(--ease);
+      }
+      #spa-app-content .lamp-cord {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100px;
+        background: #333;
+      }
+      #spa-app-content .lamp-head {
+        position: absolute;
+        top: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 30px;
+        background: #f1c40f;
+        border-radius: 8px 8px 0 0;
+        transition: background-color 0.4s ease;
+      }
+      #spa-app-content .lamp-shade {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 50px;
+        background: #f39c12;
+        border-radius: 0 0 50% 50% / 0 0 20px 20px;
+        transition: background-color 0.4s ease;
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      #spa-app-content .lamp-pull-chain {
+        position: absolute;
+        top: 150px;
+        left: 50%;
+        margin-left: 20px;
+        width: 2px;
+        height: 50px;
+        background: #777;
+        pointer-events: auto;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+      #spa-app-content .lamp-pull-chain::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 8px;
+        height: 8px;
+        background: #777;
+        border-radius: 50%;
+      }
+      #spa-app-content .lamp-pull-chain:hover {
+        transform: scaleY(1.1);
+      }
+      #spa-app-content .lamp-pull-chain:active {
+        transform: translateY(5px);
+      }
+      #spa-app-content .light-cone {
+        position: absolute;
+        top: 180px;
+        left: 50%;
+        transform: translateX(-50%) perspective(150px) rotateX(20deg);
+        width: 250px;
+        height: 200px;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(255, 248, 225, 0.6),
+          transparent 70%
+        );
+        opacity: 0.8;
+        transform-origin: top center;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        pointer-events: none;
+      }
+      #spa-app-content .lamp-container.lamp-state-off .lamp-head {
+        background-color: #555;
+      }
+      #spa-app-content .lamp-container.lamp-state-off .lamp-shade {
+        background-color: #444;
+      }
+      #spa-app-content .lamp-container.lamp-state-off .light-cone {
+        opacity: 0;
+        transform: translateX(-50%) perspective(150px) rotateX(20deg) scale(0.9);
+      }
+      #spa-app-content #page-dashboard .container {
+        max-width: 1100px;
+        padding-top: 4rem;
+      }
+      #spa-app-content #page-dashboard #dashboard-welcome {
+        font-family: "Cormorant Garamond", serif;
+        color: var(--gold);
+        font-size: 2.8rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      #spa-app-content #page-dashboard .dashboard-subtitle {
+        font-family: "Inter", sans-serif;
+        color: var(--muted);
+        text-align: center;
+        font-size: 1.1rem;
+        margin-top: -1rem;
+        margin-bottom: 3rem;
+      }
+      #spa-app-content #page-dashboard .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      #spa-app-content #page-dashboard .dash-card {
+        display: block;
+        border-radius: var(--radius);
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.5rem;
+        text-decoration: none;
+        transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        transform-style: preserve-3d;
+      }
+      #spa-app-content #page-dashboard .dash-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      #spa-app-content #page-dashboard .dash-card i {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--lilac);
+        display: block;
+      }
+      #spa-app-content #page-dashboard .dash-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        color: var(--gold);
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      #spa-app-content #page-dashboard .dash-card p {
+        font-family: "Inter", sans-serif;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      #spa-app-content #page-dashboard .dash-card.logout-card i {
+        color: #f08080;
+      }
+      #spa-app-content #page-dashboard .dash-card.logout-card h3 {
+        color: #f08080;
+      }
+      @media (max-width: 768px) {
+        #spa-app-content .hero-title {
+          font-size: 3.5rem;
+        }
+        #spa-app-content .hero-subtitle {
+          font-size: 1.8rem;
+        }
+        #spa-app-content #page-dashboard .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+        #spa-app-content .glass-form-card {
+          padding: 2rem 1.5rem;
+        }
+        #spa-app-content #page-auth .form-container {
+          padding-top: 80px;
+        }
+        #spa-app-content .lamp-container {
+          top: -10px;
+        }
+      }
+      @media (max-width: 480px) {
+        #spa-app-content .lamp-container {
+          transform: translateX(-50%) scale(0.65);
+          top: -70px;
+        }
+        #spa-app-content #page-auth .form-container {
+          padding-top: 100px;
+        }
+      }
+      @media (max-width: 600px) {
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+      }
+    </style>
+  </head>
+  
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="header" role="banner">
+      <nav class="nav" aria-label="Primary">
+
+        <a class="brand" href="#home" aria-label="Bhagavad Gita Home">
+          <span class="logo">ॐ</span>
+          <span>Bhagavad Gita</span>
+        </a>
+
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link" data-link="teachings" href="#teachings">Teachings</a></li>
+          <li><a class="nav-link" data-link="gallery" href="#gallery">Gallery</a></li>
+          <li><a class="nav-link" data-link="testimonials" href="#testimonials">Voices</a></li>
+          <li><a class="nav-link" data-link="more" href="#more" data-open-drawer>Explore</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <button class="icon-btn" id="searchBtn" aria-label="Search (⌘/Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+
+          <button class="icon-btn icon-btn-with-text" id="profileBtn" aria-label="Profile">
+            <i class="fa-solid fa-user"></i><span>Profile</span>
+          </button>
+
+          <button class="hamburger" id="hamburger" aria-label="Open Explore menu" title="Explore">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </nav>
+    </header>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Explore More">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <div class="brand">
+            <span class="logo">ॐ</span><span>Explore</span>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+              <i class="fa-solid fa-sun"></i>
+            </button>
+            <button class="hamburger" id="closeDrawer" aria-label="Close menu">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="search" role="search">
+          <i class="fa-solid fa-magnifying-glass" style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12);"></i>
+          <input id="drawerSearch" type="search" placeholder="Search verses, topics… (⌘/Ctrl+K)" aria-label="Drawer search" autocomplete="off"/>
+
+          <button class="clear" id="drawerClear" aria-label="Clear search">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <div class="drawer-results" id="drawerResults" aria-live="polite"></div>
+        
+        <div class="sheet-scroll-content">
+
+          <div class="section-title">
+            <i class="fa-solid fa-book-open"></i> Study Resources
+          </div>
+          <nav class="menu">
+            <a href="chapterss.php" class="protected-route"><i class="fa-solid fa-audio-description"></i> All Chapters</a>
+            <a href="#gallery"><i class="fa-solid fa-images"></i> Image & 3D Gallery</a>
+            <a href="Audio.php" class="protected-route"><i class="fa-solid fa-headphones"></i> Audio Lectures</a>
+          </nav>
+
+          <div class="section-title">
+            <i class="fa-solid fa-heart"></i> Daily Practice
+          </div>
+          <nav class="menu">
+            <a href="game.php" class="protected-route"><i class="fa-solid fa-person-praying"></i> Yoga & Meditation</a>
+            <a href="game.php" class="protected-route"><i class="fa-solid fa-list-check"></i> Practice Guides</a>
+            <a href="Shop.php" class="protected-route"><i class="fa-solid fa-calendar-check"></i> Shop Online</a>
+            <a href="#more"><i class="fa-solid fa-circle-question"></i> Q&A Sessions</a>
+          </nav>
+
+          <div class="section-title">
+            <i class="fa-solid fa-circle-info"></i> About & Help
+          </div>
+          <nav class="menu">
+            <a href="about.html"><i class="fa-solid fa-clipboard-question"></i> About Us</a>
+            <a href="about.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+          </nav>
+
+          <div class="section-title">
+            <i class="fa-solid fa-qrcode"></i> Get The App
+          </div>
+          <nav class="menu">
+            <a href="#"><i class="fa-solid fa-mobile-screen-button"></i> Mobile App</a>
+          </nav>
+          <div class="qr-code-container" style="padding: 10px; background: #fff; border-radius: 12px; margin-bottom: 15px; text-align: center;">
+            <img id="qr-code-img" src="Shop.php" alt="QR Code for this site" style="width: 100%; max-width: 200px; margin: 0 auto; display: block;"/>
+            <p style="color: #333; font-size: 0.9rem; margin-top: 8px">Scan to open on your device.</p>
+          </div>
+
+        <div class="sheet-footer">
+          <div class="theme-toggle">
+            <i class="fa-solid fa-palette"></i><span id="themeLabel">Dark</span>
+          </div>
+          <small>© <span id="year">2025</span></small>
+        </div>
+      </div>
+    </aside>
+
+    <main id="landing-page-content">
+      <section id="home" class="hero">
+        <div class="canvas-wrap">
+          <canvas id="scene" aria-label="Animated sacred geometry"></canvas>
+        </div>
+
+        <div class="hero-inner container">
+
+          <div class="hero-card tilt">
+            <div class="badge">
+              <i class="fa-solid fa-star"></i> The Song Divine
+            </div>
+
+            <h1 class="title">Timeless wisdom, modern clarity.</h1>
+            <p class="subtitle">Duty without attachment. Action with awareness. Devotion with understanding. Walk through selected teachings, visual meditations, and curated study tools.</p>
+
+            <div class="cta">
+              <a class="btn" href="#teachings"><i class="fa-solid fa-book-open"></i> Explore Teachings</a>
+              <a class="btn outline" href="#gallery"><i class="fa-solid fa-vr-cardboard"></i> 3D Gallery</a>
+              <a class="btn outline" href="#more" data-open-drawer><i class="fa-solid fa-compass"></i> Explore</a>
+            </div>
+          </div>
+
+          <div class="hero-card tilt" style="display: grid; gap: 10px">
+            <h3 style="color: var(--gold); font-size: 1.4rem">Daily Reflection</h3>
+            <blockquote style="font-style: italic">"You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions."</blockquote>
+            
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <span class="badge" style="background: linear-gradient(135deg, #ffd, #eee)">
+                <i class="fa-solid fa-seedling"></i> Karma Yoga</span>
+              <span class="badge" style="background: linear-gradient(135deg, #e6ddff, #efe9ff)">
+                <i class="fa-solid fa-brain"></i> Clarity</span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="teachings" class="section">
+        <div class="container">
+          <h2 class="section-h">Core Teachings</h2>
+          <div class="grid" id="teachingsGrid" aria-live="polite"></div>
+        </div>
+      </section>
+      
+      <section id="gallery" class="section">
+        <div class="container">
+          <h2 class="section-h">Scenes & Symbols</h2>
+          <div class="ring" aria-label="Revolving gallery">
+            <div class="ring-track" id="ringTrack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section">
+        <div class="container">
+          <h2 class="section-h">Voices Through Time</h2>
+          <div class="slider" aria-roledescription="carousel">
+            <div class="slides" id="slides"></div>
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </section>
+
+      <section id="more" class="section">
+        <div class="container">
+          <h2 class="section-h">Explore More</h2>
+          <div class="grid">
+
+            <a class="card visible tilt protected-route" href="Audio.php" aria-label="Audio Lectures">
+              <h3><i class="fa-solid fa-headphones"></i> Audio Lectures</h3>
+              <p>Curated talks and recitations for focused listening.</p>
+            </a>
+
+            <a class="card visible tilt protected-route" href="chapters.php" aria-label="Verse-by-verse Study">
+              <h3><i class="fa-solid fa-book-open"></i> Verse Study</h3>
+              <p>Commentary and cross-references for deeper reading.</p>
+            </a>
+
+            <a class="card visible tilt protected-route" href="chapters.php" aria-label="Practice Guides">
+              <h3><i class="fa-solid fa-yin-yang"></i> Practice Guides</h3>
+              <p>Short daily practices grounded in Karma, Bhakti, and Jnana Yoga.</p>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="foot">
+          <div class="brand">
+            <span class="logo">ॐ</span><span>Bhagavad Gita</span>
+          </div>
+          <div style="justify-self: end">© <span id="year">2025</span></div>
+        </div>
+      </footer>
+
+    </main>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-box" role="listbox" aria-activedescendant="">
+        <input id="paletteInput" type="text" placeholder="Search… type to filter (e.g., Dharma, Bhakti)" aria-label="Command palette search" />
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <div id="spa-app-content" style="display: none">
+      <header class="main-header">
+        <nav class="navbar">
+          <div class="navbar-logo">
+            <a href="#" data-action="go-landing">The Gita</a>
+          </div>
+          <ul class="navbar-nav" id="navbar-links"></ul>
+        </nav>
+      </header>
+
+      <main id="app-content">
+        <section class="app-page page-light-bg active" id="page-spa-home">
+          <div class="hero">
+            <div class="hero-content">
+              <h1 class="hero-title">भगवद्गीता</h1>
+              <h2 class="hero-subtitle">The Song of The Divine</h2>
+              <p class="hero-text">
+                Timeless wisdom for modern life. Explore the profound dialogue
+                between Arjuna and Lord Krishna.
+              </p>
+              <a href="#register" class="btn btn-accent">Begin Your Journey</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-auth">
+          <div class="form-container">
+            <div class="lamp-container">
+              <div class="lamp">
+                <div class="lamp-cord"></div>
+                <div class="lamp-head">
+                  <div class="lamp-shade" id="lamp-toggle-switch-shade"></div>
+                </div>
+                <div
+                  class="lamp-pull-chain"
+                  id="lamp-toggle-switch-chain"
+                ></div>
+              </div>
+              <div class="light-cone"></div>
+            </div>
+
+            <form id="auth-form-login" class="glass-form-card active">
+              <h2>Welcome Back</h2>
+              <p>Lamp ON: Login. Click the lamp to switch.</p>
+              
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" required placeholder="Enter your email" />
+              </div>
+              
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required />
+              </div>
+              
+              <button type="submit" class="btn-submit-unique">Login</button>
+              
+              <div class="social-divider"><span>or continue with</span></div>
+              <div class="social-login-buttons">
+                <button type="button" class="social-btn google"><i class="fa-brands fa-google"></i> Google</button>
+                <button type="button" class="social-btn facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+              </div>
+            </form>
+
+            <form id="auth-form-register" class="glass-form-card">
+              <h2>Create Account</h2>
+              <p>Lamp OFF: Register. Click the lamp to switch.</p>
+              
+              <div class="form-row">
+                  <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required placeholder="User" />
+                  </div>
+                  <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" required placeholder="name@email.com" />
+                  </div>
+              </div>
+
+              <div class="form-row">
+                  <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required placeholder="Pass" />
+                  </div>
+                  <div class="form-group">
+                    <label for="confirm-password">Confirm</label>
+                    <input type="password" id="confirm-password" required placeholder="Repeat" />
+                  </div>
+              </div>
+
+              <button type="submit" class="btn-submit-unique" style="margin-top: 10px;">Register</button>
+              
+              <div class="social-divider"><span>or sign up with</span></div>
+              <div class="social-login-buttons">
+                <button type="button" class="social-btn google"><i class="fa-brands fa-google"></i> Google</button>
+                <button type="button" class="social-btn facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+              </div>
+            </form>
+
+          </div>
+        </section>
+
+        <section class="app-page" id="page-dashboard">
+          <div class="container">
+            <h2 id="dashboard-welcome">Welcome, seeker.</h2>
+            <p class="dashboard-subtitle">How will you continue your journey today?</p>
+            
+            <div class="dashboard-grid">
+              <a href="chapterss.php" class="dash-card tilt">
+                <i class="fa-solid fa-book-open"></i>
+                <h3>Explore All Chapters</h3>
+                <p>Read the complete text, browse all 18 yogas, and find translations.</p>
+              </a>
+
+              <a href="#" class="dash-card tilt">
+                <i class="fa-solid fa-bookmark"></i>
+                <h3>My Bookmarks</h3>
+                <p>Review your saved verses and reflections. (Feature coming soon)</p>
+              </a>
+
+              <a href="#" class="dash-card tilt">
+                <i class="fa-solid fa-person-praying"></i>
+                <h3>Daily Reflection</h3>
+                <p>A random verse to guide your day's thoughts and actions.</p>
+              </a>
+              <a href="#" data-action="logout" class="dash-card tilt logout-card">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <h3>Logout</h3>
+                <p>End your current session and return to the main homepage.</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script id="site-data" type="application/json">
+      {
+        "teachings": [
+          {
+            "icon": "🕉️",
+            "title": "Dharma",
+            "desc": "Righteous duty aligned with cosmic order. Live your role fully and cleanly."
+          },
+          {
+            "icon": "🔥",
+            "title": "Karma Yoga",
+            "desc": "Act with focus, release the outcome. Detach from results, not responsibility."
+          },
+          {
+            "icon": "💠",
+            "title": "Atman",
+            "desc": "Your deepest identity is the unchanging Self, not the flicker of circumstance."
+          },
+          {
+            "icon": "🪷",
+            "title": "Bhakti",
+            "desc": "Devotion as clarity: love as a disciplined attention to the divine in all things."
+          },
+          {
+            "icon": "🧠",
+            "title": "Jnana",
+            "desc": "Inquiry into reality. See through appearances; understand the knower and the known."
+          },
+          {
+            "icon": "🛡️",
+            "title": "Equanimity",
+            "desc": "Steady in success and setback. The middle of the storm is a practice, not a mood."
+          }
+        ],
+        "gallery": [
+          {
+            "img": "img/img1.webp",
+            "title": "Krishna & Arjuna",
+            "desc": "The divine dialogue on the battlefield of Kurukshetra"
+          },
+          {
+            "img": "img/img2.webp",
+            "title": "Vishwaroopa",
+            "desc": "Krishna reveals his universal form to Arjuna"
+          },
+          {
+            "img": "img/img3.webp",
+            "title": "Devine Guidance",
+            "desc": "Krishna imparts spiritual wisdom to Arjuna"
+          },
+          {
+            "img": "img/img4.webp",
+            "title": "Kurukshetra",
+            "desc": "The battlefield where the Bhagavad Gita was spoken"
+          },
+          {
+            "img": "img/img5.webp",
+            "title": "Lotus",
+            "desc": "The divine feet of Lord Krishna, symbolizing surrender"
+          },
+          {
+            "img": "img/img6.webp",
+            "title": "Yoga and Meditation",
+            "desc": "The path of spiritual practice described in the Gita"
+          }
+        ],
+        "quotes": [
+          {
+            "q": "The Bhagavad Gita is a perennial guide to right action and inner freedom.",
+            "a": "— Modern Commentator"
+          },
+          {
+            "q": "When the mind is steady and quiet, the Self shines.",
+            "a": "— Reflection"
+          },
+          {
+            "q": "You are not the doer, you are the witness of doing.",
+            "a": "— Meditation Note"
+          }
+        ]
+      }
+    </script>
+    
+    <script>
+      (function () {
+        const canvas = document.getElementById("scene");
+        function start2DVisuals() {
+          try {
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              console.warn("Canvas 2D context not supported");
+              return;
+            }
+            const DPR = Math.min(window.devicePixelRatio || 1, 2);
+            function resize() {
+              const w = canvas.clientWidth || window.innerWidth;
+              const h = canvas.clientHeight || window.innerHeight;
+              canvas.width = Math.floor(w * DPR);
+              canvas.height = Math.floor(h * DPR);
+            }
+            resize();
+            window.addEventListener("resize", resize, { passive: true });
+            const N = 280;
+            const stars = Array.from({ length: N }, () => ({
+              x: Math.random(),
+              y: Math.random(),
+              z: Math.random(),
+              s: Math.random() * 1.2 + 0.3,
+            }));
+            let t = 0;
+            let raf;
+            function draw() {
+              raf = requestAnimationFrame(draw);
+              t += 0.002;
+              const w = canvas.width,
+                h = canvas.height;
+              const ctx = canvas.getContext("2d");
+              ctx.clearRect(0, 0, w, h);
+              ctx.fillStyle = "rgba(255,255,255,0.9)";
+              stars.forEach((st) => {
+                const depth = 0.3 + 0.7 * ((Math.sin(t + st.z * 6) + 1) / 2);
+                const px =
+                  (st.x * 2 - 1) * (w * 0.45) * (0.6 + depth * 0.6) + w / 2;
+                const py =
+                  (st.y * 2 - 1) * (h * 0.45) * (0.6 + depth * 0.6) + h / 2;
+                const r = st.s * depth * DPR;
+                ctx.beginPath();
+                ctx.arc(px, py, r, 0, Math.PI * 2);
+                ctx.fill();
+              });
+            }
+            draw();
+            canvas.dataset.raf = "2d";
+            return () => cancelAnimationFrame(raf);
+          } catch (err) {
+            console.error("Canvas 2D error:", err.message);
+            return () => {};
+          }
+        }
+      })();
+    </script>
+    
+    <script>
+      const $ = (q, ctx = document) => ctx.querySelector(q);
+      const $$ = (q, ctx = document) => Array.from(ctx.querySelectorAll(q));
+      let lastY = window.scrollY;
+      const header = document.querySelector(".header");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const y = window.scrollY;
+          if (!header) return;
+          header.classList.toggle("hide", y > 80 && y > lastY);
+          lastY = y;
+        },
+        { passive: true }
+      );
+      window.applyTilt = function (selector) {
+        $$(selector).forEach((card) => {
+          if (card.dataset.tiltApplied) return;
+          card.dataset.tiltApplied = true;
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.setProperty("--rx", -y * 6 + "deg");
+            card.style.setProperty("--ry", x * 8 + "deg");
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.removeProperty("--rx");
+            card.style.removeProperty("--ry");
+          });
+        });
+      };
+      applyTilt(".tilt");
+      applyTilt("#spa-app-content #page-dashboard .dash-card");
+      const drawer = $("#drawer");
+      const sheet = $(".sheet");
+      const btnOpen = $("#hamburger");
+      const btnClose = $("#closeDrawer");
+      const themeToggle = $("#themeToggle");
+      const toggleAuroraLink = $("#toggleAurora");
+      let lastFocus = null;
+      function trapFocus(e) {
+        const focusables = $$(
+          'a, button, input, [tabindex]:not([tabindex="-1"])',
+          sheet
+        ).filter((el) => !el.hasAttribute("disabled"));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.key === "Tab") {
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      function openDrawer() {
+        if (!drawer) return;
+        lastFocus = document.activeElement;
+        drawer.classList.add("active");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const first = drawer.querySelector("input, a, button");
+        first && first.focus();
+        document.addEventListener("keydown", trapFocus);
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove("active");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        lastFocus && lastFocus.focus();
+        document.removeEventListener("keydown", trapFocus);
+      }
+      btnOpen && btnOpen.addEventListener("click", openDrawer);
+      btnClose && btnClose.addEventListener("click", closeDrawer);
+      drawer &&
+        drawer.addEventListener("click", (e) => {
+          if (e.target === drawer) closeDrawer();
+        });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer && drawer.classList.contains("active"))
+          closeDrawer();
+      });
+      $$("[data-open-drawer]").forEach((el) =>
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openDrawer();
+        })
+      );
+      $$(".drawer .menu a").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            // SMOOTHER SCROLL LOGIC:
+            // Close drawer first to unlock body scroll
+            closeDrawer();
+            // Wait a tiny bit for the layout to stabilize (removing overflow:hidden puts scrollbar back)
+            // before calculating the scroll position.
+            setTimeout(() => {
+              const target = document.querySelector(href);
+              if (target) {
+                const y =
+                  target.getBoundingClientRect().top + window.scrollY - 70;
+                window.scrollTo({ top: y, behavior: "smooth" });
+              }
+            }, 50);
+          } else {
+            closeDrawer();
+          }
+        });
+      });
+      const root = document.documentElement;
+      const themeLabel = $("#themeLabel");
+      function setTheme(t) {
+        root.setAttribute("data-theme", t);
+        localStorage.setItem("theme", t);
+        themeLabel &&
+          (themeLabel.textContent = t === "light" ? "Light" : "Dark");
+      }
+      setTheme(
+        localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark")
+      );
+      themeToggle &&
+        themeToggle.addEventListener("click", () => {
+          setTheme(
+            root.getAttribute("data-theme") === "light" ? "dark" : "light"
+          );
+        });
+      $$("#year").forEach((el) => (el.textContent = new Date().getFullYear()));
+      const qrImg = document.getElementById("qr-code-img");
+      if (qrImg) {
+        const siteURL = window.location.origin + window.location.pathname;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+          siteURL
+        )}&qzone=1&margin=1`;
+      }
+      const siteDataEl = document.getElementById("site-data");
+      let data = { teachings: [], gallery: [], quotes: [] };
+      try {
+        data = JSON.parse(siteDataEl.textContent);
+      } catch (e) {
+        console.warn("JSON parse failed", e);
+      }
+      const grid = document.getElementById("teachingsGrid");
+      if (grid) {
+        data.teachings.forEach((t, i) => {
+          const card = document.createElement("article");
+          card.className = "card tilt";
+          card.style.transitionDelay = i * 60 + "ms";
+          card.innerHTML = `<div style="font-size:2rem;margin-bottom:6px">${t.icon}</div><h3>${t.title}</h3><p>${t.desc}</p>`;
+          grid.appendChild(card);
+          new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((en) => {
+                if (en.isIntersecting) {
+                  en.target.classList.add("visible");
+                  obs.unobserve(en.target);
+                }
+              });
+            },
+            { threshold: 0.16 }
+          ).observe(card);
+        });
+      }
+      const ringTrack = document.getElementById("ringTrack");
+      if (ringTrack) {
+        const N = Math.max(1, data.gallery.length);
+        const panels = [];
+        data.gallery.forEach((g) => {
+          const panel = document.createElement("figure");
+          panel.className = "panel";
+          panel.innerHTML = `<img src="${g.img}" alt="${g.title}"><figcaption class="cap"><h4>${g.title}</h4><p>${g.desc}</p></figcaption>`;
+          ringTrack.appendChild(panel);
+          panels.push(panel);
+        });
+        function layoutRing() {
+          const vw = Math.max(
+            document.documentElement.clientWidth,
+            window.innerWidth || 0
+          );
+          let radius, w, h;
+          if (vw < 480) {
+            radius = 280;
+            w = 180;
+            h = 240;
+          } else if (vw < 768) {
+            radius = 320;
+            w = 200;
+            h = 260;
+          } else if (vw < 992) {
+            radius = 420;
+            w = 220;
+            h = 290;
+          } else {
+            radius = 520;
+            w = 260;
+            h = 340;
+          }
+          panels.forEach((p, i) => {
+            const ang = i * (360 / N);
+            p.style.width = w + "px";
+            p.style.height = h + "px";
+            p.style.transform = `translate3d(${
+              -w / 2
+            }px,-50%,0) rotateY(${ang}deg) translateZ(${radius}px)`;
+          });
+        }
+        layoutRing();
+        window.addEventListener("resize", layoutRing, { passive: true });
+      }
+      const slides = document.getElementById("slides");
+      const dots = document.getElementById("dots");
+      if (slides && dots) {
+        data.quotes.forEach((q, i) => {
+          const s = document.createElement("div");
+          s.className = "slide";
+          s.innerHTML = `<p class="quote">“${q.q}”</p><p class="who">${q.a}</p>`;
+          slides.appendChild(s);
+          const d = document.createElement("button");
+          d.className = "dot";
+          d.setAttribute("aria-label", `Go to testimonial ${i + 1}`);
+          d.addEventListener("click", () => go(i));
+          dots.appendChild(d);
+        });
+        let idx = 0;
+        const total = Math.max(1, data.quotes.length);
+        function update() {
+          slides.style.transform = `translateX(${-idx * 100}%)`;
+          $$(".dot").forEach((el, i) =>
+            el.classList.toggle("active", i === idx)
+          );
+        }
+        function go(i) {
+          idx = (i + total) % total;
+          update();
+        }
+        update();
+        setInterval(() => go(idx + 1), 5200);
+      }
+      const links = $$(".nav-link");
+      links.forEach((a) =>
+        a.addEventListener("click", (e) => {
+          if (a.hasAttribute("data-open-drawer")) return;
+          const id = a.getAttribute("href");
+          if (!id || id.length < 2) return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({ top: y, behavior: "smooth" });
+          closeDrawer();
+        })
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            const id = en.target.getAttribute("id");
+            if (en.isIntersecting) {
+              links.forEach((l) =>
+                l.classList.toggle("active", l.dataset.link === id)
+              );
+            }
+          });
+        },
+        { rootMargin: "-50% 0px -40% 0px", threshold: 0.1 }
+      );
+      ["teachings", "gallery", "testimonials", "more"].forEach((id) => {
+        const el = document.getElementById(id);
+        el && observer.observe(el);
+      });
+      const palette = $("#palette");
+      const paletteInput = $("#paletteInput");
+      const paletteResults = $("#paletteResults");
+      const drawerSearch = $("#drawerSearch");
+      const drawerResults = $("#drawerResults");
+      const drawerClear = $("#drawerClear");
+      function escapeHTML(s) {
+        return s.replace(
+          /[&<>\"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[m])
+        );
+      }
+      function highlight(text, q) {
+        if (!q) return escapeHTML(text);
+        try {
+          const re = new RegExp(
+            `(${q.replace(/[-/\\^$*+?.()|[\\]{}]/g, "\\$&")})`,
+            "ig"
+          );
+          return escapeHTML(text).replace(re, "<mark>$1</mark>");
+        } catch {
+          return escapeHTML(text);
+        }
+      }
+      function buildIndex() {
+        const items = [];
+        data.teachings.forEach((t) =>
+          items.push({
+            icon: t.icon,
+            title: t.title,
+            sub: t.desc,
+            go: "#teachings",
+            type: "Teaching",
+          })
+        );
+        data.gallery.forEach((g) =>
+          items.push({
+            icon: "🖼️",
+            title: g.title,
+            sub: g.desc,
+            go: "#gallery",
+            type: "Gallery",
+          })
+        );
+        data.quotes.forEach((q) =>
+          items.push({
+            icon: "💬",
+            title: q.q,
+            sub: q.a,
+            go: "#testimonials",
+            type: "Quote",
+          })
+        );
+        $$("section .section-h").forEach((h) =>
+          items.push({
+            icon: "🧭",
+            title: h.textContent.trim(),
+            sub: "Section",
+            go: "#" + h.closest("section").id,
+            type: "Section",
+          })
+        );
+        return items;
+      }
+      let INDEX = buildIndex();
+      function searchData(q) {
+        const Q = (q || "").trim().toLowerCase();
+        if (!Q) return INDEX.slice(0, 12);
+        return INDEX.filter((i) =>
+          (i.title + " " + (i.sub || "")).toLowerCase().includes(Q)
+        ).slice(0, 25);
+      }
+      function renderList(container, results, q) {
+        container.innerHTML = results.length
+          ? results
+              .map(
+                (r, ix) =>
+                  `<div class="palette-item" role="option" tabindex="0" data-go="${
+                    r.go
+                  }" aria-selected="${
+                    ix === 0
+                  }"><div style="font-size:1.1rem">${
+                    r.icon
+                  }</div><div><div>${highlight(
+                    r.title,
+                    q
+                  )}</div><small>${escapeHTML(r.sub || "")}</small></div></div>`
+              )
+              .join("")
+          : '<div class="palette-item" aria-disabled="true">No results</div>';
+        $$(".palette-item", container).forEach((el) => {
+          el.addEventListener("click", () => {
+            const go = el.dataset.go;
+            // SMOOTHER SCROLL LOGIC FOR SEARCH RESULTS:
+            closeDrawer();
+            closePalette();
+            if (go && go.startsWith("#")) {
+              setTimeout(() => {
+                const target = document.querySelector(go);
+                if (target) {
+                  const y =
+                    target.getBoundingClientRect().top + window.scrollY - 70;
+                  window.scrollTo({ top: y, behavior: "smooth" });
+                }
+              }, 50);
+            }
+          });
+        });
+      }
+      function debounce(fn, ms) {
+        let t;
+        return (...a) => {
+          clearTimeout(t);
+          t = setTimeout(() => fn(...a), ms);
+        };
+      }
+      function openPalette() {
+        palette.classList.add("show");
+        paletteInput.value = "";
+        renderPalette("");
+        setTimeout(() => paletteInput.focus(), 30);
+        document.body.style.overflow = "hidden";
+        document.addEventListener("keydown", navKeys);
+      }
+      function closePalette() {
+        palette.classList.remove("show");
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", navKeys);
+      }
+      function renderPalette(q) {
+        const res = searchData(q);
+        renderList(paletteResults, res, q);
+        paletteResults.firstElementChild?.setAttribute("aria-selected", "true");
+      }
+      function renderDrawer(q) {
+        const Q = (q || "").trim();
+        const res = searchData(Q);
+        drawerResults.classList.toggle("show", Q.length > 0);
+        renderList(drawerResults, res, Q);
+      }
+      const navKeys = (e) => {
+        if (!palette.classList.contains("show")) return;
+        const options = $$(".palette-item", paletteResults);
+        const curr = options.findIndex(
+          (el) => el.getAttribute("aria-selected") === "true"
+        );
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          const next = Math.min(options.length - 1, curr + 1);
+          options.forEach((el) => el.setAttribute("aria-selected", "false"));
+          if (options[next])
+            options[next].setAttribute("aria-selected", "true");
+          options[next]?.scrollIntoView({ block: "nearest" });
+        }
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          const prev = Math.max(0, curr - 1);
+          options.forEach((el) => el.setAttribute("aria-selected", "false"));
+          if (options[prev])
+            options[prev].setAttribute("aria-selected", "true");
+          options[prev]?.scrollIntoView({ block: "nearest" });
+        }
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const sel = options.find(
+            (el) => el.getAttribute("aria-selected") === "true"
+          );
+          sel?.click();
+        }
+        if (e.key === "Escape") closePalette();
+      };
+      $("#searchBtn")?.addEventListener("click", openPalette);
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openPalette();
+        }
+        if (e.key === "Escape" && palette.classList.contains("show"))
+          closePalette();
+      });
+      paletteInput?.addEventListener(
+        "input",
+        debounce((e) => renderPalette(e.target.value), 80)
+      );
+      palette.addEventListener("click", (e) => {
+        if (e.target === palette) closePalette();
+      });
+      paletteInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = $(".palette-item", paletteResults);
+          if (first) first.click();
+        }
+      });
+      drawerSearch?.addEventListener(
+        "input",
+        debounce((e) => renderDrawer(e.target.value), 80)
+      );
+      drawerSearch?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = $(".palette-item", drawerResults);
+          if (first) first.click();
+        }
+      });
+      drawerClear?.addEventListener("click", () => {
+        drawerSearch.value = "";
+        renderDrawer("");
+        drawerSearch.focus();
+      });
+      toggleAuroraLink?.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.__toggleAurora && window.__toggleAurora();
+      });
+      try {
+        console.assert(
+          Array.isArray((INDEX = buildIndex())) && INDEX.length > 0,
+          "Search index should not be empty"
+        );
+        const probe = searchData("karma");
+        console.assert(
+          Array.isArray(probe),
+          "searchData should return an array"
+        );
+        const canvasOK = !!document.getElementById("scene").getContext;
+        console.assert(canvasOK, "Canvas 2D should be available");
+        console.assert(
+          typeof openDrawer === "function" && typeof closeDrawer === "function",
+          "Drawer controls exist"
+        );
+        console.assert(
+          document.getElementById("teachingsGrid") instanceof HTMLElement,
+          "Teachings grid exists"
+        );
+      } catch (_) {}
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        window.gitaApp = {};
+        let currentUser = null;
+        window.gitaApp.getCurrentUser = () => currentUser;
+        const appContent = document.getElementById("app-content");
+        const allPages = document.querySelectorAll(
+          "#spa-app-content .app-page"
+        );
+        const navLinksContainer = document.getElementById("navbar-links");
+        const dashboardWelcome = document.getElementById("dashboard-welcome");
+        const loginForm = document.getElementById("auth-form-login");
+        const registerForm = document.getElementById("auth-form-register");
+
+        function navigateTo(hash) {
+          const validHash = hash || "#spa-home";
+          let targetPageId = "page-" + validHash.substring(1);
+          let isLogin = false;
+          let isRegister = false;
+          if (validHash === "#login") {
+            targetPageId = "page-auth";
+            isLogin = true;
+          } else if (validHash === "#register") {
+            targetPageId = "page-auth";
+            isRegister = true;
+          }
+          const targetPage = document.getElementById(targetPageId);
+          allPages.forEach((page) => page.classList.remove("active"));
+          if (targetPage) {
+            targetPage.classList.add("active");
+          } else {
+            document.getElementById("page-spa-home").classList.add("active");
+          }
+          if (targetPageId === "page-auth") {
+            setLampState(isRegister);
+          }
+          updateNavLinks(validHash);
+        }
+
+        function setLampState(isOff) {
+          const lampContainer = document.querySelector(
+            "#page-auth .lamp-container"
+          );
+          const loginForm = document.getElementById("auth-form-login");
+          const registerForm = document.getElementById("auth-form-register");
+          if (!lampContainer || !loginForm || !registerForm) return;
+          if (isOff) {
+            lampContainer.classList.add("lamp-state-off");
+            loginForm.classList.remove("active");
+            registerForm.classList.add("active");
+          } else {
+            lampContainer.classList.remove("lamp-state-off");
+            loginForm.classList.add("active");
+            registerForm.classList.remove("active");
+          }
+        }
+
+        function updateNavLinks(activeHash) {
+          const navLinks = navLinksContainer.querySelectorAll("a");
+          navLinks.forEach((link) => {
+            const linkHash = link.getAttribute("href");
+            let isActive = linkHash === activeHash;
+            if (activeHash === "#login" && linkHash === "#login")
+              isActive = true;
+            if (activeHash === "#register" && linkHash === "#register")
+              isActive = true;
+            if (link.href === window.location.href) isActive = true;
+            if (isActive) link.classList.add("active");
+            else link.classList.remove("active");
+          });
+        }
+
+        window.addEventListener("hashchange", () =>
+          navigateTo(window.location.hash)
+        );
+        navigateTo(window.location.hash);
+
+        // --- UPDATED REGISTER FUNCTION ---
+        function handleRegister(event) {
+          event.preventDefault();
+          const username = document.getElementById("register-username").value;
+          const email = document.getElementById("register-email").value; // Get Email
+          const pass = document.getElementById("register-password").value;
+          const confirm = document.getElementById("confirm-password").value; // Get Confirm Pass
+
+          // 1. Check if passwords match on the client side
+          if (pass !== confirm) {
+            alert("Passwords do not match!");
+            return; 
+          }
+
+          fetch('register.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            // Send all 4 fields to PHP
+            body: JSON.stringify({ 
+                username: username, 
+                email: email, 
+                password: pass, 
+                confirm_password: confirm 
+            })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              alert(data.message);
+              toggleLamp(); // Switch to Login view
+            } else {
+              alert(data.message);
+            }
+          })
+          .catch(error => console.error('Error:', error));
+        }
+
+        // --- UPDATED LOGIN FUNCTION ---
+        function handleLogin(event) {
+          event.preventDefault();
+          // We now grab Email instead of Username
+          const email = document.getElementById("login-email").value;
+          const pass = document.getElementById("login-password").value;
+
+          fetch('login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, password: pass })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success) {
+              currentUser = { username: data.username };
+              window.gitaApp.currentUser = currentUser;
+              updateUIForLogin();
+              window.location.hash = "#dashboard";
+            } else {
+              alert(data.message);
+            }
+          })
+          .catch(error => console.error('Error:', error));
+        }
+
+
+        // --- CONNECTED BACKEND: LOGOUT ---
+        function handleLogout() {
+          fetch('logout.php')
+          .then(response => response.json())
+          .then(data => {
+             if(data.success) {
+                currentUser = null;
+                window.gitaApp.currentUser = null;
+                updateUIForLogin();
+                window.location.hash = "#login";
+             }
+          });
+        }
+
+        // --- CONNECTED BACKEND: CHECK SESSION ---
+        function checkLoginState() {
+          fetch('check_session.php')
+          .then(response => response.json())
+          .then(data => {
+            if (data.isLoggedIn) {
+              currentUser = { username: data.username };
+              window.gitaApp.currentUser = currentUser;
+              updateUIForLogin();
+              // If we are on login/register page but logged in, go to dashboard
+              if(window.location.hash === '#login' || window.location.hash === '#register') {
+                 window.location.hash = "#dashboard";
+              }
+            } else {
+              updateUIForLogin();
+            }
+          })
+          .catch(err => console.log('Session check failed', err));
+        }
+
+        function updateUIForLogin() {
+          if (currentUser) {
+            navLinksContainer.innerHTML = `<li><a href="#" data-action="go-landing">Home</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="chapterss.php">Chapters</a></li><li><a href="about.html">About</a></li><li><a href="#" data-action="logout">Logout</a></li>`;
+            if (dashboardWelcome)
+              dashboardWelcome.textContent = `Welcome, ${currentUser.username}.`;
+          } else {
+            navLinksContainer.innerHTML = `<li><a href="#" data-action="go-landing">Home</a></li><li><a href="about.html">About</a></li><li><a href="#login">Login</a></li><li><a href="#register">Register</a></li>`;
+          }
+          updateNavLinks(window.location.hash);
+        }
+
+        if (registerForm)
+          registerForm.addEventListener("submit", handleRegister);
+        if (loginForm) loginForm.addEventListener("submit", handleLogin);
+
+        function handleSocialLoginClick(event) {
+          const button = event.target.closest(".social-btn");
+          if (!button) return;
+          event.preventDefault();
+          let provider = "unknown";
+          if (button.classList.contains("google")) provider = "Google";
+          else if (button.classList.contains("facebook")) provider = "Facebook";
+          alert(
+            provider +
+              " login is not implemented in this demo.\nThis would normally trigger a secure OAuth flow."
+          );
+        }
+        if (registerForm)
+          registerForm.addEventListener("click", handleSocialLoginClick);
+        if (loginForm)
+          loginForm.addEventListener("click", handleSocialLoginClick);
+
+        const lampShade = document.getElementById("lamp-toggle-switch-shade");
+        const lampChain = document.getElementById("lamp-toggle-switch-chain");
+        const lampContainer = document.querySelector(
+          "#page-auth .lamp-container"
+        );
+
+        function toggleLamp() {
+          const isOff = lampContainer.classList.toggle("lamp-state-off");
+          setLampState(isOff);
+          history.pushState(null, null, isOff ? "#register" : "#login");
+          updateNavLinks(isOff ? "#register" : "#login");
+        }
+
+        if (lampShade) lampShade.addEventListener("click", toggleLamp);
+        if (lampChain) lampChain.addEventListener("click", toggleLamp);
+
+        navLinksContainer.addEventListener("click", (event) => {
+          if (event.target.dataset.action === "logout") {
+            event.preventDefault();
+            handleLogout();
+          }
+        });
+
+        const dashboard = document.getElementById("page-dashboard");
+        if (dashboard) {
+          dashboard.addEventListener("click", (event) => {
+            if (event.target.closest('a[data-action="logout"]')) {
+              event.preventDefault();
+              handleLogout();
+            }
+          });
+        }
+
+        function init() {
+          checkLoginState();
+        }
+        init();
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+    const landingContent = document.getElementById("landing-page-content");
+    const spaContent = document.getElementById("spa-app-content");
+    const landingHeader = document.querySelector("header.header");
+    const profileBtn = document.getElementById("profileBtn");
+    const spaLogo = document.querySelector('#spa-app-content .navbar-logo a[data-action="go-landing"]');
+    const spaNav = document.getElementById("navbar-links");
+
+    // Function to switch to the Landing Page View
+    function showLandingPage() {
+      if (landingContent) landingContent.style.display = "block";
+      if (landingHeader) landingHeader.style.display = "flex";
+      if (spaContent) spaContent.style.display = "none";
+      
+      // Reset URL hash to top or home without reloading
+      if(window.location.hash === '#login' || window.location.hash === '#dashboard') {
+         history.pushState(null, null, " ");
+      }
+    }
+
+    // Function to switch to the SPA (Login/Dashboard) View
+    function showSpaApp(hash) {
+      if (landingContent) landingContent.style.display = "none";
+      if (landingHeader) landingHeader.style.display = "none";
+      if (spaContent) spaContent.style.display = "block";
+
+      // Force scroll to top so we don't start in the middle of the page
+      window.scrollTo(0, 0);
+
+      // Close drawers/menus if open
+      document.getElementById("drawer")?.classList.remove("active");
+      document.getElementById("palette")?.classList.remove("show");
+      document.body.style.overflow = "";
+
+      // Ensure the internal router knows where we are
+      window.location.hash = hash;
+      
+      // Trigger the internal navigation manually just in case
+      if (window.gitaApp && typeof window.gitaApp.navigateTo === 'function') {
+           // For app
+           // This assumes you might expose navigateTo globally, 
+           // but purely setting hash usually triggers the 'hashchange' in the other script.
+      }
+    }
+
+    function isUserLoggedIn() {
+      return window.gitaApp && window.gitaApp.getCurrentUser && window.gitaApp.getCurrentUser();
+    }
+
+    // Event Listeners for Navigation
+    document.addEventListener("click", (e) => {
+      const targetLink = e.target.closest(".protected-route");
+      if (targetLink) {
+        if (!isUserLoggedIn()) {
+          e.preventDefault();
+          e.stopPropagation();
+          alert("🔒 Access Restricted\n\nPlease login or register to access Chapters, Audio, and Study resources.");
+          
+          // Close side drawer if open
+          document.getElementById("drawer")?.classList.remove("active");
+          document.body.style.overflow = "";
+          
+          showSpaApp("#login");
+        }
+      }
+    });
+
+    if (profileBtn) {
+      profileBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (isUserLoggedIn()) {
+          showSpaApp("#dashboard");
+        } else {
+          showSpaApp("#login");
+        }
+      });
+    }
+
+    if (spaLogo) {
+      spaLogo.addEventListener("click", (e) => {
+        e.preventDefault();
+        showLandingPage();
+      });
+    }
+
+    if (spaNav) {
+      spaNav.addEventListener("click", (e) => {
+        if (e.target.dataset.action === "go-landing") {
+          e.preventDefault();
+          showLandingPage();
+        }
+      });
+    }
+
+    // --- INITIALIZATION LOGIC ---
+    const initialHash = window.location.hash;
+    
+    // Define which hashes belong to the SPA view
+    const spaHashes = [
+      "#login",
+      "#register",
+      "#page-auth",
+      "#dashboard",
+      "#spa-home",
+    ];
+
+    const protectedHashes = ["#dashboard"];
+
+    // 1. Check if the current hash matches an SPA page
+    if (spaHashes.includes(initialHash)) {
+      
+      // 2. Check if it's a protected page (Dashboard) and if user is allowed
+      if (protectedHashes.includes(initialHash) && !isUserLoggedIn()) {
+        showSpaApp("#login"); // Redirect to login
+      } else {
+        showSpaApp(initialHash); // Show the requested page
+      }
+
+    } else {
+      // 3. Otherwise, show the standard Landing Page
+      showLandingPage();
+
+      // Handle scrolling for landing page anchors (#teachings, #gallery, etc.)
+      if (initialHash && document.querySelector(initialHash)) {
+        setTimeout(() => {
+           const target = document.querySelector(initialHash);
+           if (target) {
+             const y = target.getBoundingClientRect().top + window.scrollY - 70;
+             window.scrollTo({ top: y, behavior: "smooth" });
+           }
+        }, 100);
+      }
+    }
+  });
+    </script>
+  </body>
+</html>

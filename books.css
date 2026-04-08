@@ -1,0 +1,235 @@
+:root {
+    --primary-color: #000080;
+    /* Dark Blue */
+    --secondary-color: #ffd700;
+    /* Gold/Yellow */
+    --accent-color: #ffa500;
+    /* Orange */
+    --text-color: #333;
+    --light-bg: #ffffff;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+}
+
+/* --- HEADER STYLES (remains the same) --- */
+.header {
+    background-color: var(--primary-color);
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 2.2em;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.nav a {
+    margin-left: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    font-size: 1.1em;
+    padding: 5px 10px;
+    transition:
+        color 0.3s,
+        background-color 0.3s;
+    border-radius: 5px;
+}
+
+.nav a:hover {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* === NEW ACTIVE NAV STYLE FOR books.css === */
+.nav a.active {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+    /* Add the yellow underline border matching your screenshots */
+    border-bottom: 3px solid var(--secondary-color);
+    pointer-events: none;
+}
+/* ========================================= */
+
+/* --- MAIN PAGE STYLES --- */
+h2 {
+    font-family: "Playfair Display", serif;
+    text-align: center;
+    color: var(--primary-color);
+    margin: 40px 0 20px;
+    font-size: 2.5em;
+    border-bottom: 2px solid var(--accent-color); /* Orange underline */
+    padding-bottom: 10px;
+}
+
+.product-grid {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 50px; /* This centers the product grid container */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--light-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    text-align: center;
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+    overflow: hidden;
+    border-top: 4px solid var(--primary-color);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-placeholder {
+    height: 250px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+h3 {
+    font-family: "Playfair Display", serif;
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.price {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.description {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Options/Form Styles */
+.options {
+    text-align: left;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.options label {
+    width: 45%;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.options select,
+.options input[type="number"] {
+    width: 45%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    float: right;
+}
+
+/* Cleanup for quantity/select input alignment */
+.options label[for*="_qty"],
+.options label[for*="_version"],
+.options label[for*="_cover"] {
+    width: 45%;
+}
+.options select#gita_language,
+.options select#garud_edition,
+.options select#ramayan_cover,
+.options select#bpuran_language,
+.options select#maha_version {
+    width: 45%;
+}
+.options input#gita_qty,
+.options input#garud_qty,
+.options input#ramayan_qty,
+.options input#bpuran_qty,
+.options input#maha_qty {
+    width: 45%;
+}
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    /* Dark Blue Button */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #003366;
+    /* Slightly darker blue */
+
+}
+
+/* ... other CSS rules above ... */
+
+.nav a:hover {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* === CRITICAL ADDITION: ACTIVE NAV STYLE === */
+/* This style must be added to your books.css file */
+.nav a.active {
+    color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+    /* This adds the yellow underline */
+    border-bottom: 3px solid var(--secondary-color); 
+    pointer-events: none;
+}
+/* ========================================= */
+
+
+/* ... rest of your books.css rules below ... */
